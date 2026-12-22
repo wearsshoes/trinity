@@ -19,6 +19,14 @@ export type Hit = {
 export type Spec = { view: 'cover' } | { view: 'colophon' } | { view: 'node'; path: string[] } | { view: 'tree'; path: string[] };
 /** The answers that led to a page. The cover and the colophon are not on the road. */
 export const pathOf = (s: Spec): string[] => ('path' in s ? s.path : []);
+
+export function hashFor(spec: Spec) {
+  // plain #names only (claude.ai passes nothing else through): #creed-word-son, #arbor-creed-...
+  if (spec.view === 'cover') return '#liber';
+  if (spec.view === 'colophon') return '#colophon';
+  return '#' + (spec.view === 'tree' ? 'arbor-' : '') + spec.path.join('-');
+}
+
 export type Art = {
   ink: HTMLCanvasElement;
   mat: HTMLCanvasElement;
@@ -1085,6 +1093,29 @@ function questionPage(pen: Pen, path: string[], hover: string | null, rnd: () =>
   };
 }
 
+/** A disputation goes to GitHub with just the verdict and the road that led to it. */
+function disputation(pen: Pen, m: Margins, F: number, hits: Hit[], hover: string | null, path: string[], title: string) {
+  const road = 'https://blesswrong.com/' + hashFor({ view: 'node', path });
+  const query = new URLSearchParams({
+    title: `Disputation on “${title}”`,
+    body: `[My path to “${title}”](${road})\n\n**Objection**\n\n`,
+  });
+  const label = 'Submit a disputation';
+  pen.font(F * 0.82, BODY, 'italic');
+  const w = pen.measure(label);
+  const x = pen.w - Math.max(m.r, 52) - w; // leave room for the sound button
+  const y = pen.h - m.b * 0.5;
+  pen.ink.fillStyle = hover === 'dispute' ? INK : RUBRIC;
+  pen.ink.fillText(label, x, y);
+  pen.ink.fillRect(x, y + F * 0.14, w, 0.9);
+  const h = Math.max(28, F * 1.6);
+  hits.push({
+    key: 'dispute', kind: 'link', href: `https://github.com/wearsshoes/trinity/issues/new?${query}`,
+    label: label + ' (opens a GitHub issue draft in a new tab)',
+    x: x - 4, y: y - F * 0.3 - h / 2, w: w + 8, h,
+  });
+}
+
 function verdictPage(pen: Pen, path: string[], hover: string | null, rnd: () => number, flat: boolean, seedN: number) {
   const { w, h } = pen;
   const id = path[path.length - 1];
@@ -1218,7 +1249,9 @@ function verdictPage(pen: Pen, path: string[], hover: string | null, rnd: () => 
   });
   vine(pen, m.l * 0.5, m.t + 8, h - m.b, rnd, m.l * 0.42);
   b.draw();
-  backMark(pen, m, Math.min(F0, 26) * 0.9, hits, hover, path.slice(0, -1));
+  const footF = Math.min(F0, 26) * 0.9;
+  backMark(pen, m, footF, hits, hover, path.slice(0, -1));
+  disputation(pen, m, footF, hits, hover, path, v.title);
   const sl = SEALS[v.seal];
   return {
     hits,
