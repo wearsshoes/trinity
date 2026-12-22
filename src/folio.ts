@@ -1456,7 +1456,9 @@ function treePage(pen: Pen, path: string[], hover: string | null, rnd: () => num
     }
     for (const lf of leaves) {
       const mine = lf.id === last && branchGold;
-      const key = `leaf:${lf.id}:${g.to}`;
+      // Arian hangs from both V and XII. The shortest path would always reopen V.
+      const leafPath = g.twig ? pathTo(lf.id) : [...sp.slice(0, g.from + 1), lf.id];
+      const key = `leaf:${leafPath.join('-')}`;
       const hov = hover === key;
       const v = QUIZ[lf.id] as Verdict;
       // roundel
@@ -1493,7 +1495,8 @@ function treePage(pen: Pen, path: string[], hover: string | null, rnd: () => num
         ink.fillText(label, lx, ly);
         if (hov) ink.fillRect(lx, ly + lfs * 0.18, lw, 0.9);
       }
-      hits.push({ key, kind: 'go', label: `${label}: open this verdict`, path: pathTo(lf.id), x: Math.min(lx, lf.x - rT) - 3, y: lf.y - row * 0.5, w: lw + rT * 2.6 + 6, h: row });
+      const from = g.twig ? '' : ` from Quæstio ${roman(g.from + 1).toUpperCase()}`;
+      hits.push({ key, kind: 'go', label: `${label}: open this verdict${from}`, path: leafPath, x: Math.min(lx, lf.x - rT) - 3, y: lf.y - row * 0.5, w: lw + rT * 2.6 + 6, h: row });
     }
   }
   // the knots on the trunk, numbered like the questions
