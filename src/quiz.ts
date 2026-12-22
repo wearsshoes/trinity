@@ -224,11 +224,11 @@ export const QUIZ: Record<string, Node> = {
     options: [
       { label: '…a shamrock: three leaves, one plant', to: 'partialist', said: 'The Trinity is like a shamrock: three leaves, one plant' },
       { label: '…water: ice, liquid and steam', to: 'modalist', said: 'The Trinity is like water: ice, liquid and steam' },
-      { label: '…the sun, its light, and its heat', to: 'arian', said: 'The Trinity is like the sun, its light, and its heat' },
+      { label: '…the sun, which was there before its light and heat', to: 'arian', said: 'The sun was there before its light and heat' },
       { label: '…three friends on one committee', to: 'tritheist', said: 'The Trinity is like three friends on one committee' },
       { label: '…nothing. Please do not make me do this.', to: 'divine', orthodox: true, said: 'The Trinity is like nothing. Please do not make me do this.',
         settled:
-          'Gregory of Nazianzus tried the spring and its stream, then the sun and its ray, found a heresy in each, and advised letting the images go. Only St. Spyridon is said to have got away with one: at Nicaea he squeezed a brick, and fire rose, water ran down, and clay stayed in his hand. He had a miracle.' },
+          'Gregory of Nazianzus tried the spring and its stream, then the sun and its ray, found fault with both, and advised letting the images go. St. Spyridon is said to have fared better. At Nicaea he squeezed a brick, and fire rose, water ran down, and clay stayed in his hand. He had a miracle.' },
     ],
   },
   divine: {
@@ -436,7 +436,8 @@ export const QUIZ: Record<string, Node> = {
     title: 'Arian',
     when: 'Alexandria, AD 318',
     blurb:
-      'Arius taught that the Son was the first and greatest of God’s creations, divine but not eternal: “there was when he was not.” The Council of Nicaea condemned it in 325, and the rest of the fourth century was spent fighting about it anyway.',    alt: {
+      'The child asks, “Was the sun ever dark?” Athanasius had much the same question for the Arians, who held that the Son was created. St. Ephrem sang of the sun, its light and its heat. The word “before” is yours.',
+    alt: {
       after: 'became',
       direct: true,
       blurb:
