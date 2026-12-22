@@ -1,5 +1,5 @@
 import * as sfx from './audio';
-import { card, compose, composeVerso, type Art, type Hit, type Spec } from './folio';
+import { card, compose, composeVerso, hashFor, type Art, type Hit, type Spec } from './folio';
 import { loadFonts, loadUnciala } from './fonts';
 import { Book, type Leaf, type LeafDraw, type Rect } from './gl';
 import { pathTo } from './graph';
@@ -162,13 +162,6 @@ function recompose(s: Shown) {
 const lastId = (s: Spec) => ('path' in s ? s.path[s.path.length - 1] : null);
 
 // ── routing ────────────────────────────────────────────────────────────────
-
-function hashFor(spec: Spec) {
-  // plain #names only (claude.ai passes nothing else through): #creed-word-son, #arbor-creed-...
-  if (spec.view === 'cover') return '#liber';
-  if (spec.view === 'colophon') return '#colophon';
-  return '#' + (spec.view === 'tree' ? 'arbor-' : '') + spec.path.join('-');
-}
 
 function parseHash(): Spec {
   const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
